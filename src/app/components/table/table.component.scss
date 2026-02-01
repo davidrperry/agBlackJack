@@ -1,0 +1,43 @@
+.table {
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.no-players {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.with-players {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.players-list {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 16px;
+}
+
+.players-list h3 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+}
+
+.players-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.players-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.players-list li:last-child {
+  border-bottom: none;
+}

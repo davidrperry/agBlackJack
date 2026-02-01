@@ -1,0 +1,4 @@
+<div class="add-player">
+  <input type="text" placeholder="name" [(ngModel)]="playerName" (keyup.enter)="create(playerName)" />
+  <button (click)="create(playerName)" [disabled]="!playerName || playerName.trim().length === 0">Create</button>
+</div>
