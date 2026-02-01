@@ -3,11 +3,10 @@
     <app-add-player (person)="addPlayer($event)"></app-add-player>
   </div>
   <div *ngIf="players.length > 0" class="with-players">
-    <div class="players-list">
-      <h3>Players</h3>
-      <ul>
-        <li *ngFor="let player of players">{{ player.name }}</li>
-      </ul>
+    <div class="players-cards">
+      <div class="player-card" *ngFor="let player of players">
+        <div class="card-name">{{ player.name }}</div>
+      </div>
     </div>
     <app-add-player (person)="addPlayer($event)"></app-add-player>
   </div>
