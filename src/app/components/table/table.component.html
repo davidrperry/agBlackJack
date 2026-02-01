@@ -3,11 +3,35 @@
     <app-add-player (person)="addPlayer($event)"></app-add-player>
   </div>
   <div *ngIf="players.length > 0" class="with-players">
+    <div class="player-card" *ngIf="gameService.isInitialised">
+      <div class="dealer-label">Dealer</div>
+      <div class="dealer-hand">
+        <div *ngIf="dealer.showFace && dealer.faceDown" class="ui-card">
+          <span class="card-face">{{ dealer.faceDown.face }}</span>
+          <span class="card-suit">{{ dealer.faceDown.suit }}</span>
+        </div>
+        <div *ngIf="!dealer.showFace && dealer.faceDown" class="ui-card hidden">
+          <span class="card-face">?</span>
+        </div>
+        <div class="ui-card" *ngFor="let card of dealer.hand.cards">
+          <span class="card-face">{{ card.face }}</span>
+          <span class="card-suit">{{ card.suit }}</span>
+        </div>
+      </div>
+    </div>
     <div class="players-cards">
       <div class="player-card" *ngFor="let player of players">
         <div class="card-name">{{ player.name }}</div>
+        <div class="player-hand">
+          <div class="ui-card" *ngFor="let card of player.hand.cards">
+            <span class="card-face">{{ card.face }}</span>
+            <span class="card-suit">{{ card.suit }}</span>
+          </div>
+        </div>
       </div>
     </div>
     <app-add-player (person)="addPlayer($event)"></app-add-player>
+    <button *ngIf="!gameService.isInitialised" (click)="startGame()" class="start-button">Start</button>
+    <button *ngIf="gameService.isInitialised && !cardsDealt" (click)="dealCards()" class="deal-button">Deal</button>
   </div>
 </div>
