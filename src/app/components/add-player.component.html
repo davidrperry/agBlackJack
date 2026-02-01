@@ -1,0 +1,4 @@
+<div class="add-player">
+  <input type="text" placeholder="name" #nameInput (keyup.enter)="create(nameInput.value)" />
+  <button (click)="create(nameInput.value)" [disabled]="!nameInput.value || nameInput.value.trim().length === 0">Create</button>
+</div>
